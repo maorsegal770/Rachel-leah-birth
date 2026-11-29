@@ -12,6 +12,7 @@
    - לשמור את סיסמת מסד הנתונים במקום בטוח.
 2. **SQL Editor → New query**: להדביק את כל התוכן של
    `supabase/migrations/20261125000000_init.sql` וללחוץ **Run**.
+   (הקובץ כולל הרשאות מפורשות לטבלאות – פרויקטים חדשים של Supabase לא נותנים אותן אוטומטית.)
 3. שאילתה חדשה: להדביק את `supabase/seed.sql` וללחוץ **Run** (התוכן ההתחלתי של הדף והשיעורים).
 4. **Authentication → Sign In / Providers → Email**: לוודא ש-Email מופעל ו-**Confirm email** מסומן.
 5. **מייל יוצא (SMTP)** – חובה: שירות המייל המובנה של Supabase שולח רק לחברי הצוות של הפרויקט ומעט מיילים בשעה, ובלעדיו אי אפשר לערוך תבניות. מחברים את ה-Gmail של רחל לאה:
@@ -49,9 +50,9 @@
 ## שלב 4 – Netlify (העלאת האתר)
 
 1. להירשם ב-[netlify.com](https://netlify.com) עם GitHub.
-2. **Add new site → Import from Git** → לבחור את הריפו.
-   - **Branch**: הענף שבו נמצא האתר.
-   - **Base directory**: `birth-site`
+2. **Add new site → Import from Git** → לבחור את הריפו `rachel-leah-birth`.
+   - **Branch**: `main`
+   - Base directory: להשאיר ריק.
    - Build command ו-Publish directory נקראים אוטומטית מ-`netlify.toml`.
 3. אין צורך במשתני סביבה: כתובת הפרויקט והמפתח הציבורי כבר מוגדרים בקוד.
 4. **Deploy**. לרשום את כתובת האתר (למשל `https://rachel-lea.netlify.app`). אפשר לחבר דומיין משלכם ב-**Domain management**.
@@ -61,7 +62,7 @@
 
 ## שלב 5 – פונקציות השרת
 
-מהמחשב, בתיקייה `birth-site` (צריך Node.js מותקן):
+מהמחשב, בתיקייה הראשית של הריפו (צריך Node.js מותקן):
 
 ```bash
 npx supabase login
