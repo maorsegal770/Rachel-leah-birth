@@ -1,5 +1,5 @@
 const WHATSAPP_NUMBER = "972532778770";
-const whatsapp = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+export const whatsapp = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
 export const DOULA = {
   name: "רחל לאה סגל",
@@ -17,6 +17,23 @@ export const CONTACT_TOPICS = [
 ];
 
 export const ICONS = ["heart", "baby", "users", "sparkles", "wind", "moon", "flower", "shield", "message", "book"];
+
+// Content for the newer section kinds. Also used when the database has no
+// rows of that kind yet, so the page never shows an empty section.
+function JOURNEY_DEFAULTS() {
+  return [
+    { kind: "journey", icon: "flower", title: "בהריון", body: "קורס הכנה ללידה ושיחות התייעצות: להבין מה עומד לקרות, לתרגל נשימות ותנוחות, ולבנות יחד תכנית לידה שמתאימה לך.", sort_order: 40 },
+    { kind: "journey", icon: "heart", title: "בלידה", body: "ליווי דולה רציף: זמינות מהשבוע ה-38, הגעה אלייך כשהלידה מתחילה, ונוכחות צמודה לצידך ולצד המלווה שלך.", sort_order: 41 },
+    { kind: "journey", icon: "baby", title: "אחרי הלידה", body: "השעות והשבועות הראשונים: הנקה, התאוששות, עיבוד חוויית הלידה ומענה לשאלות שעולות בבית.", sort_order: 42 },
+  ];
+}
+function STEP_DEFAULTS() {
+  return [
+    { kind: "step", title: "שולחים הודעה", body: "בוואטסאפ או בטלפון, עם כמה מילים על מה שאת מחפשת.", sort_order: 50 },
+    { kind: "step", title: "שיחת היכרות", body: "שיחה קצרה וללא התחייבות, כדי להכיר ולהבין מה מתאים לך.", sort_order: 51 },
+    { kind: "step", title: "יוצאות לדרך", body: "קובעות מפגשים או ליווי, ומתחילות להתכונן יחד.", sort_order: 52 },
+  ];
+}
 
 // Fallback shown only if the database can't be reached. The real content
 // lives in the landing_sections table (seeded from supabase/seed.sql).
@@ -36,4 +53,6 @@ export const FALLBACK_SECTIONS = [
   { kind: "faq", title: "האם בן/בת הזוג יכולים להשתתף?", body: "בהחלט, ואף מומלץ. חלק מהמפגשים מוקדשים במיוחד לתפקיד המלווה.", sort_order: 31 },
   { kind: "faq", title: "מה ההבדל בין דולה למיילדת?", body: "המיילדת אחראית על ההיבט הרפואי של הלידה. הדולה מעניקה תמיכה רגשית ופיזית רציפה, ואינה מבצעת פעולות רפואיות.", sort_order: 32 },
   { kind: "faq", title: "איך מתחילים?", body: "שולחים לי הודעה בוואטסאפ או מתקשרים, ונקבע שיחת היכרות קצרה ללא התחייבות.", sort_order: 33 },
+  ...JOURNEY_DEFAULTS(),
+  ...STEP_DEFAULTS(),
 ].map((s, i) => ({ ...s, id: `fallback-${i}` }));

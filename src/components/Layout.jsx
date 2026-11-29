@@ -5,9 +5,10 @@ import { useAuth } from "@/lib/auth";
 import { DOULA } from "@/lib/config";
 
 const sectionLinks = [
-  { hash: "services", label: "שירותים" },
-  { hash: "course", label: "מה לומדים" },
-  { hash: "faq", label: "שאלות נפוצות" },
+  { hash: "journey", label: "המסע" },
+  { hash: "about", label: "קצת עליי" },
+  { hash: "course", label: "הקורס" },
+  { hash: "faq", label: "שאלות" },
   { hash: "contact", label: "יצירת קשר" },
 ];
 
@@ -43,12 +44,12 @@ export default function Layout() {
   return (
     <div className="min-h-screen flex flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:right-2 bg-card p-2 rounded z-50">דילוג לתוכן</a>
-      <header className="sticky top-0 z-40 bg-background/90 backdrop-blur border-b border-border">
+      <header className="sticky top-0 z-40 bg-background/85 backdrop-blur-md border-b border-border/60">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2 shrink-0">
             <img src="/images/boat-mark.png" alt="" width="40" height="40" className="w-10 h-10 rounded-full border border-border" />
             <span className="leading-tight">
-              <span className="block font-bold">{DOULA.name}</span>
+              <span className="block font-display text-lg font-bold text-primary">{DOULA.name}</span>
               <span className="block text-xs text-muted-foreground">{DOULA.title}</span>
             </span>
           </Link>
@@ -68,12 +69,12 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-border bg-muted/50">
-        <div className="max-w-6xl mx-auto px-4 py-8 flex flex-col md:flex-row gap-4 items-center justify-between text-sm text-muted-foreground">
+      <footer className="bg-primary text-primary-foreground/75 border-t border-primary-foreground/10 pb-20 md:pb-0">
+        <div className="max-w-6xl mx-auto px-4 py-8 flex flex-col md:flex-row gap-4 items-center justify-between text-sm">
           <p>© {new Date().getFullYear()} {DOULA.name} · {DOULA.title}</p>
           <p className="text-xs">התכנים באתר אינם מהווים תחליף לייעוץ רפואי.</p>
           <div className="flex items-center gap-4">
-            <a href={DOULA.phoneHref} className="inline-flex items-center gap-2 hover:text-foreground">
+            <a href={DOULA.phoneHref} className="inline-flex items-center gap-2 hover:text-primary-foreground">
               <Phone className="w-4 h-4" aria-hidden="true" />
               <span dir="ltr">{DOULA.phone}</span>
             </a>
@@ -82,18 +83,32 @@ export default function Layout() {
         </div>
       </footer>
 
-      {/* Floating WhatsApp button, mainly for phones */}
       {onHome && (
-        <a
-          href={DOULA.whatsappHref}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="שליחת הודעת וואטסאפ לרחל לאה"
-          className="fixed z-40 w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg flex items-center justify-center hover:scale-105 transition"
-          style={{ left: "calc(16px + env(safe-area-inset-left, 0px))", bottom: "calc(16px + env(safe-area-inset-bottom, 0px))" }}
-        >
-          <MessageCircle className="w-7 h-7" aria-hidden="true" />
-        </a>
+        <>
+          {/* Desktop: floating WhatsApp button */}
+          <a
+            href={DOULA.whatsappHref}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="שליחת הודעת וואטסאפ לרחל לאה"
+            className="hidden md:flex fixed z-40 w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg items-center justify-center hover:scale-105 transition"
+            style={{ left: "calc(24px + env(safe-area-inset-left, 0px))", bottom: "calc(24px + env(safe-area-inset-bottom, 0px))" }}
+          >
+            <MessageCircle className="w-7 h-7" aria-hidden="true" />
+          </a>
+          {/* Phone: contact bar always within reach */}
+          <div
+            className="md:hidden fixed inset-x-0 bottom-0 z-40 bg-background/95 backdrop-blur border-t border-border px-4 pt-3 grid grid-cols-[1fr_auto] gap-3"
+            style={{ paddingBottom: "calc(12px + env(safe-area-inset-bottom, 0px))" }}
+          >
+            <a href={DOULA.whatsappHref} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] text-white h-12 font-semibold">
+              <MessageCircle className="w-5 h-5" aria-hidden="true" />וואטסאפ לרחל לאה
+            </a>
+            <a href={DOULA.phoneHref} aria-label={`התקשרות ${DOULA.phone}`} className="inline-flex items-center justify-center w-12 h-12 rounded-full border border-primary/40 text-primary">
+              <Phone className="w-5 h-5" aria-hidden="true" />
+            </a>
+          </div>
+        </>
       )}
     </div>
   );

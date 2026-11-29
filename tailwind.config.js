@@ -3,7 +3,10 @@ export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
-      fontFamily: { sans: ["Heebo", "ui-sans-serif", "system-ui", "sans-serif"] },
+      fontFamily: {
+        sans: ["Heebo", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["\"Frank Ruhl Libre\"", "Georgia", "serif"],
+      },
       colors: {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",

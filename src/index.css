@@ -30,6 +30,14 @@ body {
   @apply bg-background text-foreground font-sans antialiased;
 }
 h1, h2, h3 { text-wrap: balance; }
+
+/* Gentle entrance for the hero; content is fully visible without it. */
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.7s ease-out both; }
+.rise-2 { animation: rise 0.7s 0.15s ease-out both; }
+.rise-3 { animation: rise 0.7s 0.3s ease-out both; }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2deg); } }
+.bob { animation: bob 4s ease-in-out infinite; }
 :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
