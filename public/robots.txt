@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /login
+
+Sitemap: https://rachel-leah-birth.netlify.app/sitemap.xml

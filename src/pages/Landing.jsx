@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { loadStats } from "@/lib/track";
 import { Phone, MessageCircle, PencilLine, Eye, ChevronDown, Quote } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { useTable } from "@/lib/useTable";
@@ -52,7 +53,10 @@ export default function Landing() {
       {isAdmin && (
         <div className="sticky top-16 z-30 bg-secondary text-secondary-foreground border-b border-border">
           <div className="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between gap-3 text-sm">
-            <span>{editMode ? "מצב עריכה – לחצי על העיפרון כדי לערוך, או על + כדי להוסיף תוכן." : "שלום רחל לאה, אפשר לערוך את תוכן הדף ישירות כאן."}</span>
+            <span className="min-w-0">
+              {editMode ? "מצב עריכה – לחצי על העיפרון כדי לערוך, או על + כדי להוסיף תוכן." : "שלום רחל לאה, אפשר לערוך את תוכן הדף ישירות כאן."}
+              <AdminStats />
+            </span>
             <Button size="sm" variant={editMode ? "primary" : "outline"} onClick={() => setEditMode((v) => !v)} disabled={Boolean(sections.error)}>
               {editMode ? <Eye className="w-4 h-4" aria-hidden="true" /> : <PencilLine className="w-4 h-4" aria-hidden="true" />}
               {editMode ? "סיום עריכה" : "עריכת הדף"}
@@ -237,7 +241,7 @@ export default function Landing() {
             <li key={s.id}>
               <EditableBlock {...blockProps(s, list, i)}>
                 <div className="flex md:flex-col gap-4 md:gap-3">
-                  <span className="font-display text-5xl md:text-6xl leading-none font-bold text-accent/80 tabular-nums">{i + 1}</span>
+                  <span className="font-display text-5xl md:text-6xl leading-none font-bold text-accent/80 tabular-nums" aria-hidden="true">{i + 1}</span>
                   <div className="min-w-0">
                     <h3 className="font-display text-2xl font-bold text-primary">{s.title}</h3>
                     <p className="mt-1 text-muted-foreground leading-relaxed">{s.body}</p>
@@ -297,7 +301,7 @@ export default function Landing() {
         <div className="max-w-5xl mx-auto px-4 py-14 md:py-20 text-center">
           <img src="/images/boat-mark.png" alt="" width="64" height="64" className="bob w-16 h-16 rounded-full mx-auto ring-4 ring-primary-foreground/15" />
           <h2 className="mt-6 font-display text-3xl md:text-5xl font-bold">מוכנה לצאת לדרך?</h2>
-          <p className="mt-4 text-lg opacity-85 max-w-xl mx-auto">בחרי במה אוכל לעזור, ותיפתח שיחת וואטסאפ עם הודעה מוכנה. אפשר גם פשוט להתקשר.</p>
+          <p className="mt-4 text-lg max-w-xl mx-auto">בחרי במה אוכל לעזור, ותיפתח שיחת וואטסאפ עם הודעה מוכנה. אפשר גם פשוט להתקשר.</p>
           <div className="mt-10 grid sm:grid-cols-3 gap-4">
             {CONTACT_TOPICS.map((t) => (
               <a key={t.label} href={t.href} target="_blank" rel="noreferrer" className="group rounded-3xl bg-primary-foreground/10 border border-primary-foreground/15 p-6 flex flex-col items-center gap-3 hover:bg-primary-foreground hover:text-primary transition">
@@ -305,7 +309,7 @@ export default function Landing() {
                   <SectionIcon name={t.icon} className="w-6 h-6" />
                 </span>
                 <span className="font-bold text-lg">{t.label}</span>
-                <span className="inline-flex items-center gap-1.5 text-sm opacity-80"><MessageCircle className="w-4 h-4" aria-hidden="true" />שליחת הודעה</span>
+                <span className="inline-flex items-center gap-1.5 text-sm"><MessageCircle className="w-4 h-4" aria-hidden="true" />שליחת הודעה</span>
               </a>
             ))}
           </div>
@@ -315,6 +319,21 @@ export default function Landing() {
         </div>
       </section>
     </div>
+  );
+}
+
+/** Visits and contact clicks, shown only to the admin. */
+function AdminStats() {
+  const [stats, setStats] = useState(null);
+  useEffect(() => {
+    loadStats().then(setStats, () => setStats(false));
+  }, []);
+  if (!stats) return null;
+  const row = (label, s) => `${label}: ${s.view} כניסות · ${s.whatsapp} וואטסאפ · ${s.phone} טלפון`;
+  return (
+    <span className="block text-xs mt-0.5 opacity-90 tabular-nums">
+      {row("7 ימים", stats.d7)} | {row("30 יום", stats.d30)}
+    </span>
   );
 }
 

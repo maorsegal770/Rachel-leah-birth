@@ -4,6 +4,8 @@ import { AuthProvider } from "@/lib/auth";
 import Layout from "@/components/Layout";
 import Landing from "@/pages/Landing";
 import Login from "@/pages/Login";
+import Accessibility from "@/pages/Accessibility";
+import Privacy from "@/pages/Privacy";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -35,6 +37,8 @@ export default function App() {
           <Route element={<Layout />}>
             <Route index element={<Landing />} />
             <Route path="login" element={<Login />} />
+            <Route path="accessibility" element={<Accessibility />} />
+            <Route path="privacy" element={<Privacy />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
