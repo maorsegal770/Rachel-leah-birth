@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
-import { Flower2, Menu, X, Phone, LogOut, MessageCircle } from "lucide-react";
+import { Menu, X, Phone, LogOut, MessageCircle } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { DOULA } from "@/lib/config";
 
@@ -46,9 +46,7 @@ export default function Layout() {
       <header className="sticky top-0 z-40 bg-background/90 backdrop-blur border-b border-border">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2 shrink-0">
-            <span className="w-9 h-9 rounded-full bg-primary/15 text-primary flex items-center justify-center">
-              <Flower2 className="w-5 h-5" aria-hidden="true" />
-            </span>
+            <img src="/images/boat-mark.png" alt="" width="40" height="40" className="w-10 h-10 rounded-full border border-border" />
             <span className="leading-tight">
               <span className="block font-bold">{DOULA.name}</span>
               <span className="block text-xs text-muted-foreground">{DOULA.title}</span>

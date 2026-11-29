@@ -41,35 +41,33 @@ export default function Landing() {
         </div>
       )}
 
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,hsl(var(--primary)/0.18),transparent_55%),radial-gradient(ellipse_at_bottom_left,hsl(var(--accent)/0.15),transparent_50%)]" />
-        <div className="max-w-6xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-[1.2fr_1fr] gap-10 items-center">
-          <div className="space-y-6">
-            <p className="inline-block rounded-full bg-primary/10 text-primary px-4 py-1 text-sm font-medium">{DOULA.name} · {DOULA.title}</p>
-            {hero && (
-              <EditableBlock {...blockProps(hero)} onDelete={undefined}>
-                <h1 className="text-4xl md:text-5xl font-extrabold leading-tight">{hero.title}</h1>
-                <p className="mt-5 text-lg text-muted-foreground max-w-xl">{hero.body}</p>
-              </EditableBlock>
-            )}
-            <div className="flex flex-wrap gap-3">
-              <a href={DOULA.whatsappHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-6 py-3 font-medium hover:opacity-90">
-                <MessageCircle className="w-5 h-5" aria-hidden="true" />לשיחת היכרות בוואטסאפ
-              </a>
-              <a href={DOULA.phoneHref} className="inline-flex items-center gap-2 rounded-full border border-primary text-primary px-6 py-3 font-medium hover:bg-primary/5">
-                <Phone className="w-5 h-5" aria-hidden="true" /><span dir="ltr">{DOULA.phone}</span>
-              </a>
-            </div>
-          </div>
-          <div className="hidden md:flex justify-center" aria-hidden="true">
-            <div className="relative w-72 h-72">
-              <div className="absolute inset-0 rounded-full bg-primary/15" />
-              <div className="absolute inset-8 rounded-full bg-accent/20" />
-              <div className="absolute inset-16 rounded-full bg-card shadow-lg flex items-center justify-center">
-                <SectionIcon name="baby" className="w-20 h-20 text-primary" />
-              </div>
-            </div>
+      {/* Hero: the logo banner, then the editable headline and contact buttons */}
+      <section className="bg-gradient-to-b from-sky via-sky/60 to-background">
+        <div className="max-w-5xl mx-auto px-4 pt-6 md:pt-10 pb-14 md:pb-20 text-center">
+          <img
+            src="/images/logo-banner.webp"
+            srcSet="/images/logo-banner-800.webp 800w, /images/logo-banner.webp 1600w"
+            sizes="(max-width: 1024px) 100vw, 1024px"
+            width="1600"
+            height="734"
+            alt="רחל לאה סגל – מרחב של התפתחות במסע ההריון, הלידה והאימהות. ידע, השראה וכלים מעשיים"
+            className="w-full h-auto rounded-3xl"
+            style={{ maskImage: "radial-gradient(ellipse 75% 90% at center, #000 70%, transparent 100%)", WebkitMaskImage: "radial-gradient(ellipse 75% 90% at center, #000 70%, transparent 100%)" }}
+            fetchPriority="high"
+          />
+          {hero && (
+            <EditableBlock {...blockProps(hero)} onDelete={undefined} className="mt-8 md:mt-10">
+              <h1 className="text-3xl md:text-5xl font-extrabold leading-tight text-primary">{hero.title}</h1>
+              <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">{hero.body}</p>
+            </EditableBlock>
+          )}
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <a href={DOULA.whatsappHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-6 py-3 font-medium hover:opacity-90">
+              <MessageCircle className="w-5 h-5" aria-hidden="true" />לשיחת היכרות בוואטסאפ
+            </a>
+            <a href={DOULA.phoneHref} className="inline-flex items-center gap-2 rounded-full border border-primary text-primary bg-card/70 px-6 py-3 font-medium hover:bg-card">
+              <Phone className="w-5 h-5" aria-hidden="true" /><span dir="ltr">{DOULA.phone}</span>
+            </a>
           </div>
         </div>
       </section>
@@ -87,11 +85,23 @@ export default function Landing() {
 
       {about && (
         <section className="bg-secondary/60">
-          <div className="max-w-4xl mx-auto px-4 py-16">
-            <EditableBlock {...blockProps(about)} onDelete={undefined}>
-              <h2 className="text-3xl font-bold mb-5">{about.title}</h2>
+          <div className="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10 items-center">
+            <EditableBlock {...blockProps(about)} onDelete={undefined} className="min-w-0">
+              <h2 className="text-3xl md:text-4xl font-bold mb-5 text-primary">{about.title}</h2>
               <Rich className="text-lg text-foreground/85">{about.body}</Rich>
             </EditableBlock>
+            <figure className="max-w-md mx-auto md:max-w-none w-full">
+              <img
+                src="/images/rachel-lea-birth.webp"
+                srcSet="/images/rachel-lea-birth-600.webp 600w, /images/rachel-lea-birth.webp 1000w"
+                sizes="(max-width: 768px) 90vw, 560px"
+                width="1000"
+                height="750"
+                loading="lazy"
+                alt="רחל לאה סגל לצד יולדת ותינוקה בחדר הלידה, רגע אחרי הלידה"
+                className="w-full h-auto rounded-3xl shadow-md ring-1 ring-border"
+              />
+            </figure>
           </div>
         </section>
       )}
@@ -159,8 +169,9 @@ export default function Landing() {
       <section id="contact" className="bg-secondary/60 scroll-mt-20">
         <div className="max-w-4xl mx-auto px-4 py-16 text-center space-y-8">
           <div className="space-y-3">
-            <p className="text-primary font-medium">בואי נדבר</p>
-            <h2 className="text-3xl md:text-4xl font-bold">רוצה לשמוע עוד?</h2>
+            <p className="text-gold font-medium">בואי נדבר</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-primary">רוצה לשמוע עוד?</h2>
+            <Ornament />
             <p className="text-muted-foreground text-lg">בחרי במה אוכל לעזור, ותיפתח שיחת וואטסאפ עם הודעה מוכנה. אפשר גם פשוט להתקשר.</p>
           </div>
           <div className="grid sm:grid-cols-3 gap-4">
@@ -172,7 +183,7 @@ export default function Landing() {
                 rel="noreferrer"
                 className="group rounded-3xl bg-card border border-border p-6 flex flex-col items-center gap-3 hover:border-primary hover:shadow-md transition"
               >
-                <span className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
+                <span className="w-12 h-12 rounded-2xl bg-accent/15 text-gold flex items-center justify-center">
                   <SectionIcon name={t.icon} className="w-6 h-6" />
                 </span>
                 <span className="font-bold text-lg">{t.label}</span>
@@ -197,8 +208,9 @@ function Section({ id = undefined, eyebrow = "", title = "", children }) {
     <section id={id} className="max-w-6xl mx-auto px-4 py-16 scroll-mt-20">
       {(eyebrow || title) && (
         <div className="text-center mb-10">
-          {eyebrow && <p className="text-primary font-medium mb-2">{eyebrow}</p>}
-          {title && <h2 className="text-3xl md:text-4xl font-bold">{title}</h2>}
+          {eyebrow && <p className="text-gold font-medium mb-2">{eyebrow}</p>}
+          {title && <h2 className="text-3xl md:text-4xl font-bold text-primary">{title}</h2>}
+          <Ornament />
         </div>
       )}
       {children}
@@ -209,11 +221,22 @@ function Section({ id = undefined, eyebrow = "", title = "", children }) {
 function Card({ icon, title, body, subtle = false }) {
   return (
     <div className={`h-full rounded-3xl p-6 border border-border ${subtle ? "bg-card/70" : "bg-card shadow-sm"}`}>
-      <span className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+      <span className="w-12 h-12 rounded-2xl bg-accent/15 text-gold flex items-center justify-center mb-4">
         <SectionIcon name={icon} className="w-6 h-6" />
       </span>
       <h3 className="text-lg font-bold mb-2">{title}</h3>
       <p className="text-muted-foreground leading-relaxed">{body}</p>
+    </div>
+  );
+}
+
+/** Gold line with a small heart, echoing the divider in the logo. */
+function Ornament() {
+  return (
+    <div className="flex items-center justify-center gap-3 mt-4" aria-hidden="true">
+      <span className="h-px w-16 bg-accent/70" />
+      <svg viewBox="0 0 24 24" className="w-4 h-4 fill-accent"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.2 1.8-2 3.3-3.2 5.4-3.2 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z" /></svg>
+      <span className="h-px w-16 bg-accent/70" />
     </div>
   );
 }

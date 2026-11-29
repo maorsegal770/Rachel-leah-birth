@@ -3,21 +3,25 @@
 @tailwind utilities;
 
 :root {
-  --background: 33 50% 97%;
-  --foreground: 18 20% 20%;
+  /* Brand palette taken from the logo: navy lettering, gold line,
+     lavender-to-peach sky. */
+  --background: 30 33% 98%;
+  --foreground: 220 22% 22%;
   --card: 0 0% 100%;
-  --primary: 16 45% 52%;
-  --primary-foreground: 33 60% 98%;
-  --secondary: 140 14% 92%;
-  --secondary-foreground: 150 18% 24%;
-  --muted: 30 30% 93%;
-  --muted-foreground: 18 10% 40%;
-  --accent: 142 18% 42%;
+  --primary: 220 22% 35%;          /* navy #46526c */
+  --primary-foreground: 30 40% 98%;
+  --secondary: 28 60% 93%;         /* soft peach */
+  --secondary-foreground: 220 22% 25%;
+  --muted: 255 25% 95%;            /* lavender sky */
+  --muted-foreground: 220 10% 40%;
+  --accent: 32 42% 55%;            /* gold #bd8f5b */
   --accent-foreground: 0 0% 100%;
+  --gold-text: 30 45% 36%;         /* gold dark enough for text */
+  --sky: 256 30% 93%;
   --destructive: 0 65% 45%;
-  --border: 28 25% 87%;
-  --input: 28 25% 82%;
-  --ring: 16 45% 52%;
+  --border: 250 15% 88%;
+  --input: 250 15% 82%;
+  --ring: 220 22% 35%;
   color-scheme: light;
 }
 
