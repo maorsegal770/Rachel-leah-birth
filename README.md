@@ -2,11 +2,15 @@
 
 Live: https://rachel-leah-birth.netlify.app
 
-Landing page, lead form, member registration with secure payment, and a members-only
-course area for a doula / birth-prep instructor. Hebrew, RTL.
+Landing page for a doula / birth-prep instructor. Visitors read the content and
+contact her on WhatsApp or by phone; she edits the page herself after an admin login.
+Hebrew, RTL.
 
-**Stack:** React + Vite + Tailwind · Supabase (Auth, Postgres + RLS, Edge Functions) ·
-Stripe Checkout · Resend · Netlify.
+**Stack:** React + Vite + Tailwind · Supabase (Auth, Postgres + RLS) · Netlify.
+
+Registration with payment, a members-only course area and an emailed lead form were
+built earlier and removed to keep the first version simple; they are in git history
+(commit `cb30943`) and specified in `docs/PRD.md`.
 
 | Doc | |
 |---|---|
@@ -28,28 +32,17 @@ Without `.env` the landing page still renders with built-in fallback content.
 
 ```
 src/
-  pages/        Landing, Register, Login, ForgotPassword, ResetPassword,
-                Lessons, PaymentSuccess, Leads
-  components/   Layout, Editable (inline admin editing), ContactForm, ui
-  lib/          supabase client, auth context, useTable, api helpers, config
+  pages/        Landing (inline admin editing), Login (admin only)
+  components/   Layout, Editable, ui, icons, Rich
+  lib/          supabase client, auth context, useTable, config (WhatsApp links)
 supabase/
-  migrations/   schema + row level security
+  migrations/   schema, row level security, explicit grants
   seed.sql      starting content
-  functions/    submit-lead, create-checkout, verify-checkout, stripe-webhook
-  templates/    Hebrew OTP confirmation email
 ```
 
 ## Security model
 
-- Row level security on every table. `is_admin()` / `is_active_member()` helpers.
-- Users can update only `display_name`, `phone`, `due_date` on their profile
-  (column grants); `role` and `subscription_status` change only via the service role.
-- Leads are inserted only by the `submit-lead` function.
-- Card data never reaches this app: Stripe hosted Checkout. Membership is activated
-  only after server-side verification (signed webhook + session lookup bound to the user).
-
-## Tests
-
-```bash
-npx deno test supabase/functions/_shared/functions_test.ts   # webhook signature, lead validation
-```
+- Row level security on every table; explicit grants (new Supabase projects add none).
+- Anyone can read `landing_sections`; only `role = 'admin'` profiles can change it.
+- Users cannot change their own `role` (column grants).
+- There is no public sign-up page; the admin account is created in the Supabase dashboard.

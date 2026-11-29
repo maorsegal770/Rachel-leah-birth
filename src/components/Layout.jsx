@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { Flower2, Menu, X, Phone, LogOut } from "lucide-react";
+import { Link, Outlet, useLocation } from "react-router-dom";
+import { Flower2, Menu, X, Phone, LogOut, MessageCircle } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { DOULA } from "@/lib/config";
 
@@ -12,7 +12,7 @@ const sectionLinks = [
 ];
 
 export default function Layout() {
-  const { isAuthenticated, isAdmin, signOut } = useAuth();
+  const { isAuthenticated, signOut } = useAuth();
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const onHome = pathname === "/";
@@ -27,21 +27,15 @@ export default function Layout() {
       {sectionLinks.map((l) => (
         <a key={l.hash} href={onHome ? `#${l.hash}` : `/#${l.hash}`} className="hover:text-primary">{l.label}</a>
       ))}
-      <span className="hidden md:block w-px h-5 bg-border" />
-      {isAuthenticated ? (
-        <>
-          <NavLink to="/lessons" className="font-medium hover:text-primary">אזור התכנים</NavLink>
-          {isAdmin && <NavLink to="/leads" className="font-medium hover:text-primary">פניות</NavLink>}
-          <button onClick={logout} className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground">
-            <LogOut className="w-4 h-4" aria-hidden="true" />
-            יציאה
-          </button>
-        </>
-      ) : (
-        <>
-          <NavLink to="/login" className="font-medium hover:text-primary">התחברות</NavLink>
-          <Link to="/register" className="rounded-full bg-primary text-primary-foreground px-4 py-2 font-medium text-center hover:opacity-90">הרשמה לקורס</Link>
-        </>
+      <a href={DOULA.whatsappHref} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground px-4 py-2 font-medium hover:opacity-90">
+        <MessageCircle className="w-4 h-4" aria-hidden="true" />
+        וואטסאפ
+      </a>
+      {isAuthenticated && (
+        <button onClick={logout} className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground">
+          <LogOut className="w-4 h-4" aria-hidden="true" />
+          יציאה
+        </button>
       )}
     </>
   );
@@ -80,12 +74,29 @@ export default function Layout() {
         <div className="max-w-6xl mx-auto px-4 py-8 flex flex-col md:flex-row gap-4 items-center justify-between text-sm text-muted-foreground">
           <p>© {new Date().getFullYear()} {DOULA.name} · {DOULA.title}</p>
           <p className="text-xs">התכנים באתר אינם מהווים תחליף לייעוץ רפואי.</p>
-          <a href={DOULA.phoneHref} className="inline-flex items-center gap-2 hover:text-foreground">
-            <Phone className="w-4 h-4" aria-hidden="true" />
-            <span dir="ltr">{DOULA.phone}</span>
-          </a>
+          <div className="flex items-center gap-4">
+            <a href={DOULA.phoneHref} className="inline-flex items-center gap-2 hover:text-foreground">
+              <Phone className="w-4 h-4" aria-hidden="true" />
+              <span dir="ltr">{DOULA.phone}</span>
+            </a>
+            {!isAuthenticated && <Link to="/login" className="text-xs opacity-70 hover:opacity-100">כניסת מנהלת</Link>}
+          </div>
         </div>
       </footer>
+
+      {/* Floating WhatsApp button, mainly for phones */}
+      {onHome && (
+        <a
+          href={DOULA.whatsappHref}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="שליחת הודעת וואטסאפ לרחל לאה"
+          className="fixed z-40 w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg flex items-center justify-center hover:scale-105 transition"
+          style={{ left: "calc(16px + env(safe-area-inset-left, 0px))", bottom: "calc(16px + env(safe-area-inset-bottom, 0px))" }}
+        >
+          <MessageCircle className="w-7 h-7" aria-hidden="true" />
+        </a>
+      )}
     </div>
   );
 }

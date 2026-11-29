@@ -1,13 +1,11 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import { Phone, MessageCircle, PencilLine, Eye, ArrowLeft, ChevronDown } from "lucide-react";
+import { Phone, MessageCircle, PencilLine, Eye, ChevronDown } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { useTable } from "@/lib/useTable";
-import { DOULA, FALLBACK_SECTIONS } from "@/lib/config";
+import { DOULA, FALLBACK_SECTIONS, CONTACT_TOPICS } from "@/lib/config";
 import { Button } from "@/components/ui";
 import { EditableBlock, AddBlockButton } from "@/components/Editable";
 import { SectionIcon } from "@/components/icons";
-import ContactForm from "@/components/ContactForm";
 import Rich from "@/components/Rich";
 
 export default function Landing() {
@@ -56,12 +54,12 @@ export default function Landing() {
               </EditableBlock>
             )}
             <div className="flex flex-wrap gap-3">
-              <a href="#contact" className="rounded-full bg-primary text-primary-foreground px-6 py-3 font-medium hover:opacity-90">לשיחת היכרות</a>
-              <Link to="/register" className="rounded-full border border-primary text-primary px-6 py-3 font-medium hover:bg-primary/5">הרשמה לקורס הדיגיטלי</Link>
-            </div>
-            <div className="flex flex-wrap gap-5 text-sm text-muted-foreground">
-              <a href={DOULA.phoneHref} className="inline-flex items-center gap-2 hover:text-foreground"><Phone className="w-4 h-4" aria-hidden="true" /><span dir="ltr">{DOULA.phone}</span></a>
-              <a href={DOULA.whatsappHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-foreground"><MessageCircle className="w-4 h-4" aria-hidden="true" />וואטסאפ</a>
+              <a href={DOULA.whatsappHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-6 py-3 font-medium hover:opacity-90">
+                <MessageCircle className="w-5 h-5" aria-hidden="true" />לשיחת היכרות בוואטסאפ
+              </a>
+              <a href={DOULA.phoneHref} className="inline-flex items-center gap-2 rounded-full border border-primary text-primary px-6 py-3 font-medium hover:bg-primary/5">
+                <Phone className="w-5 h-5" aria-hidden="true" /><span dir="ltr">{DOULA.phone}</span>
+              </a>
             </div>
           </div>
           <div className="hidden md:flex justify-center" aria-hidden="true">
@@ -109,12 +107,12 @@ export default function Landing() {
         </div>
         <div className="mt-10 rounded-3xl bg-primary text-primary-foreground p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
-            <h3 className="text-2xl font-bold">כל התכנים זמינים לך גם באתר</h3>
-            <p className="opacity-90 mt-2">נרשמים, משלמים בדף מאובטח ונכנסים עם מייל וסיסמה לאזור התכנים – מתי שנוח לך.</p>
+            <h3 className="text-2xl font-bold">רוצה לשמוע מתי נפתח הקורס הבא?</h3>
+            <p className="opacity-90 mt-2">שלחי לי הודעה ואעדכן אותך על המועדים, המחיר ואיך זה עובד.</p>
           </div>
-          <Link to="/register" className="shrink-0 inline-flex items-center gap-2 rounded-full bg-primary-foreground text-primary px-6 py-3 font-semibold hover:opacity-90">
-            להרשמה <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          </Link>
+          <a href={CONTACT_TOPICS[0].href} target="_blank" rel="noreferrer" className="shrink-0 inline-flex items-center gap-2 rounded-full bg-primary-foreground text-primary px-6 py-3 font-semibold hover:opacity-90">
+            <MessageCircle className="w-4 h-4" aria-hidden="true" />לפרטים בוואטסאפ
+          </a>
         </div>
       </Section>
 
@@ -159,17 +157,35 @@ export default function Landing() {
       </Section>
 
       <section id="contact" className="bg-secondary/60 scroll-mt-20">
-        <div className="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-[1fr_1.3fr] gap-10 items-start">
-          <div className="space-y-4">
+        <div className="max-w-4xl mx-auto px-4 py-16 text-center space-y-8">
+          <div className="space-y-3">
             <p className="text-primary font-medium">בואי נדבר</p>
-            <h2 className="text-3xl font-bold">רוצה לשמוע עוד?</h2>
-            <p className="text-muted-foreground text-lg">לרכישת קורס, סגירת ליווי לידה או סתם התייעצות – השאירי פרטים ואחזור אלייך בהקדם.</p>
-            <div className="space-y-2 pt-2">
-              <a href={DOULA.phoneHref} className="flex items-center gap-3 font-medium"><span className="w-10 h-10 rounded-full bg-card flex items-center justify-center"><Phone className="w-5 h-5 text-primary" aria-hidden="true" /></span><span dir="ltr">{DOULA.phone}</span></a>
-              <a href={DOULA.whatsappHref} target="_blank" rel="noreferrer" className="flex items-center gap-3 font-medium"><span className="w-10 h-10 rounded-full bg-card flex items-center justify-center"><MessageCircle className="w-5 h-5 text-primary" aria-hidden="true" /></span>שליחת הודעת וואטסאפ</a>
-            </div>
+            <h2 className="text-3xl md:text-4xl font-bold">רוצה לשמוע עוד?</h2>
+            <p className="text-muted-foreground text-lg">בחרי במה אוכל לעזור, ותיפתח שיחת וואטסאפ עם הודעה מוכנה. אפשר גם פשוט להתקשר.</p>
           </div>
-          <ContactForm />
+          <div className="grid sm:grid-cols-3 gap-4">
+            {CONTACT_TOPICS.map((t) => (
+              <a
+                key={t.label}
+                href={t.href}
+                target="_blank"
+                rel="noreferrer"
+                className="group rounded-3xl bg-card border border-border p-6 flex flex-col items-center gap-3 hover:border-primary hover:shadow-md transition"
+              >
+                <span className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
+                  <SectionIcon name={t.icon} className="w-6 h-6" />
+                </span>
+                <span className="font-bold text-lg">{t.label}</span>
+                <span className="inline-flex items-center gap-1.5 text-sm text-primary font-medium">
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" />שליחת הודעה
+                </span>
+              </a>
+            ))}
+          </div>
+          <a href={DOULA.phoneHref} className="inline-flex items-center gap-3 text-lg font-semibold">
+            <span className="w-11 h-11 rounded-full bg-card flex items-center justify-center"><Phone className="w-5 h-5 text-primary" aria-hidden="true" /></span>
+            <span dir="ltr">{DOULA.phone}</span>
+          </a>
         </div>
       </section>
     </div>

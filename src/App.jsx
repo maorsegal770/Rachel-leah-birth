@@ -3,13 +3,7 @@ import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-do
 import { AuthProvider } from "@/lib/auth";
 import Layout from "@/components/Layout";
 import Landing from "@/pages/Landing";
-import Register from "@/pages/Register";
 import Login from "@/pages/Login";
-import ForgotPassword from "@/pages/ForgotPassword";
-import ResetPassword from "@/pages/ResetPassword";
-import Lessons from "@/pages/Lessons";
-import PaymentSuccess from "@/pages/PaymentSuccess";
-import Leads from "@/pages/Leads";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -40,13 +34,7 @@ export default function App() {
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Landing />} />
-            <Route path="register" element={<Register />} />
             <Route path="login" element={<Login />} />
-            <Route path="forgot-password" element={<ForgotPassword />} />
-            <Route path="reset-password" element={<ResetPassword />} />
-            <Route path="lessons" element={<Lessons />} />
-            <Route path="payment-success" element={<PaymentSuccess />} />
-            <Route path="leads" element={<Leads />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

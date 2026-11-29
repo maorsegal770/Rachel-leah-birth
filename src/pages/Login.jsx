@@ -19,14 +19,14 @@ export default function Login() {
     const { error: err } = await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
     setLoading(false);
     if (err) return setError(errorMessage(err, "המייל או הסיסמה שגויים"));
-    navigate("/lessons");
+    navigate("/");
   };
 
   return (
     <AuthCard
-      title="כניסה לאזור התכנים"
-      subtitle="התחברי עם המייל והסיסמה שבחרת בהרשמה"
-      footer={<>עוד לא רשומה? <Link to="/register" className="text-primary font-medium hover:underline">להרשמה לקורס</Link></>}
+      title="כניסת מנהלת"
+      subtitle="לעריכת תוכן האתר"
+      footer={<Link to="/" className="text-primary hover:underline">חזרה לדף הבית</Link>}
     >
       <form onSubmit={submit} className="space-y-4">
         <FormError>{error}</FormError>
@@ -36,9 +36,6 @@ export default function Login() {
         <Field label="סיסמה">
           <Input id="login-pass" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
         </Field>
-        <div className="text-left">
-          <Link to="/forgot-password" className="text-sm text-primary hover:underline">שכחתי סיסמה</Link>
-        </div>
         <Button type="submit" size="lg" className="w-full" loading={loading}>כניסה</Button>
       </form>
     </AuthCard>

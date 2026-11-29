@@ -14,22 +14,3 @@ export default function AuthCard({ title, subtitle = "", children, footer = null
   );
 }
 
-export function Steps({ current }) {
-  const items = ["פרטים אישיים", "אימות מייל", "תשלום מאובטח"];
-  return (
-    <ol className="flex items-center justify-center gap-2 mb-8 text-xs sm:text-sm" aria-label="שלבי ההרשמה">
-      {items.map((label, i) => (
-        <li key={label} className="flex items-center gap-2">
-          <span
-            className={`w-7 h-7 rounded-full flex items-center justify-center font-semibold ${i <= current ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}
-            aria-current={i === current ? "step" : undefined}
-          >
-            {i + 1}
-          </span>
-          <span className={i === current ? "font-medium" : "text-muted-foreground"}>{label}</span>
-          {i < items.length - 1 && <span className="w-4 sm:w-8 h-px bg-border" />}
-        </li>
-      ))}
-    </ol>
-  );
-}
