@@ -1,5 +1,7 @@
 # Birth-prep site – Rachel Lea Segal
 
+Live: https://rachel-leah-birth.netlify.app
+
 Landing page, lead form, member registration with secure payment, and a members-only
 course area for a doula / birth-prep instructor. Hebrew, RTL.
 
