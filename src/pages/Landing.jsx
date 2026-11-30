@@ -9,11 +9,13 @@ import { EditableBlock, AddBlockButton } from "@/components/Editable";
 import { SectionIcon } from "@/components/icons";
 import Rich from "@/components/Rich";
 import Wave from "@/components/Wave";
+import StoryCarousel from "@/components/StoryCarousel";
 
 export default function Landing() {
   const { isAdmin } = useAuth();
   const sections = useTable("landing_sections", { fallback: FALLBACK_SECTIONS });
   const [editMode, setEditMode] = useState(false);
+  const [topicIndex, setTopicIndex] = useState(0);
 
   const sorted = (list) => [...list].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
   // Rows of a kind; if the database has none yet, show the built-in defaults
@@ -167,32 +169,65 @@ export default function Landing() {
         </section>
       )}
 
-      {/* ---------- Course topics ---------- */}
+      {/* ---------- Course topics: Instagram-style carousel (list in edit mode) ---------- */}
       <section id="course" className="scroll-mt-20 max-w-6xl mx-auto px-4 py-16 md:py-20">
-        <SectionHeader eyebrow="קורס הכנה ללידה" title="מה לומדים בקורס?" />
-        <ul className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10">
-          {topics.map((t, i, list) => (
-            <li key={t.id} className="border-t border-border py-6">
-              <EditableBlock {...blockProps(t, list, i)} fields={["title", "body", "icon"]}>
-                <div className="flex gap-4">
-                  <span className="shrink-0 w-11 h-11 rounded-full bg-accent/15 text-gold flex items-center justify-center">
-                    <SectionIcon name={t.icon} className="w-5 h-5" />
-                  </span>
-                  <div className="min-w-0">
-                    <h3 className="font-bold text-lg text-primary">{t.title}</h3>
-                    <p className="mt-1 text-muted-foreground leading-relaxed">{t.body}</p>
-                  </div>
-                </div>
-              </EditableBlock>
-            </li>
-          ))}
-        </ul>
-        {editMode && <div className="mt-6">{add("topic", "הוספת נושא", ["title", "body", "icon"], { icon: "sparkles" })}</div>}
-        <div className="mt-10 text-center">
-          <a href={CONTACT_TOPICS[0].href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-primary/40 text-primary px-6 py-3 font-medium hover:bg-primary hover:text-primary-foreground transition">
-            <MessageCircle className="w-4 h-4" aria-hidden="true" />מתי נפתח הקורס הבא?
-          </a>
-        </div>
+        {editMode ? (
+          <>
+            <SectionHeader eyebrow="קורס הכנה ללידה" title="מה לומדים בקורס?" />
+            <ul className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10">
+              {topics.map((t, i, list) => (
+                <li key={t.id} className="border-t border-border py-6">
+                  <EditableBlock {...blockProps(t, list, i)} fields={["title", "body", "icon"]}>
+                    <div className="flex gap-4">
+                      <span className="shrink-0 w-11 h-11 rounded-full bg-accent/15 text-gold flex items-center justify-center">
+                        <SectionIcon name={t.icon} className="w-5 h-5" />
+                      </span>
+                      <div className="min-w-0 pl-28">
+                        <h3 className="font-bold text-lg text-primary">{t.title}</h3>
+                        <p className="mt-1 text-muted-foreground leading-relaxed">{t.body}</p>
+                      </div>
+                    </div>
+                  </EditableBlock>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6">{add("topic", "הוספת נושא", ["title", "body", "icon"], { icon: "sparkles" })}</div>
+          </>
+        ) : (
+          <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+            <div className="text-center md:text-right min-w-0">
+              <p className="text-gold font-medium">קורס הכנה ללידה</p>
+              <h2 className="mt-2 font-display text-3xl md:text-[2.75rem] leading-tight font-bold text-primary">מה לומדים בקורס?</h2>
+              <div className="md:hidden"><Ornament /></div>
+              <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
+                {topics.length} נושאים שמכינים אותך ואת המלווה שלך לכל שלב בלידה. לחצי על הכרטיס כדי לעבור בין הנושאים.
+              </p>
+              <ul className="hidden md:flex flex-wrap gap-2 mt-6" aria-label="נושאי הקורס">
+                {topics.map((t, i) => (
+                  <li key={t.id}>
+                    <button
+                      type="button"
+                      onClick={() => setTopicIndex(i)}
+                      aria-pressed={i === topicIndex}
+                      className={`rounded-full border px-4 py-1.5 text-sm transition ${i === topicIndex ? "bg-primary text-primary-foreground border-primary" : "border-border text-primary hover:border-primary/50"}`}
+                    >
+                      {t.title}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <a href={CONTACT_TOPICS[0].href} target="_blank" rel="noreferrer" className="hidden md:inline-flex mt-8 items-center gap-2 rounded-full border border-primary/40 text-primary px-6 py-3 font-medium hover:bg-primary hover:text-primary-foreground transition">
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />מתי נפתח הקורס הבא?
+              </a>
+            </div>
+            <StoryCarousel items={topics} active={topicIndex} onChange={setTopicIndex} label="נושאי קורס ההכנה ללידה" />
+            <div className="md:hidden text-center">
+              <a href={CONTACT_TOPICS[0].href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-primary/40 text-primary px-6 py-3 font-medium">
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />מתי נפתח הקורס הבא?
+              </a>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* ---------- Social proof (only when there is real content) ---------- */}
