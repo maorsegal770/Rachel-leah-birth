@@ -74,9 +74,6 @@ export default function StoryCarousel({ items, active, onChange, label }) {
           <span className={`mt-4 block text-lg leading-relaxed ${theme.body}`}>{item.body}</span>
         </span>
 
-        <span className={`absolute bottom-5 inset-x-0 text-center text-sm ${theme.meta}`} aria-hidden="true">
-          לחצי להמשך ←
-        </span>
       </button>
 
       <div className="mt-5 flex items-center justify-center gap-2" role="group" aria-label="בחירת נושא">
